@@ -1,0 +1,35 @@
+{% doc %}
+  Stand-in gallery shown on product pages until the product has photos.
+  @param {object} product - The product
+  @param {object} [image] - Image to show (falls back to the store logo)
+  @param {string} [note] - Small caption under the image
+{% enddoc %}
+{%- assign ph_img = image | default: settings.logo -%}
+<div class="cpl-ph">
+  <div class="cpl-ph__thumbs" aria-hidden="true">
+    {%- for i in (1..4) -%}
+      <div class="cpl-ph__thumb{% if forloop.first %} is-active{% endif %}">
+        {%- if ph_img -%}{{ ph_img | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="cpl-ph__main">
+    {%- if ph_img -%}{{ ph_img | image_url: width: 1000 | image_tag: alt: product.title, class: 'cpl-ph__img' }}{%- endif -%}
+    {%- if note != blank -%}<span class="cpl-ph__note">{{ note | escape }}</span>{%- endif -%}
+  </div>
+</div>
+<style>
+  .cpl-ph { display: grid; grid-template-columns: 96px 1fr; gap: 16px; width: 100%; }
+  .cpl-ph__thumbs { display: flex; flex-direction: column; gap: 14px; }
+  .cpl-ph__thumb { aspect-ratio: 1; background: #0E1116; border: 2px solid transparent; display: grid; place-items: center; overflow: hidden; }
+  .cpl-ph__thumb.is-active { border-color: #0A74E8; }
+  .cpl-ph__thumb img { width: 80%; height: auto; opacity: .55; }
+  .cpl-ph__main { position: relative; aspect-ratio: 1; background: #0E1116; display: grid; place-items: center; overflow: hidden; }
+  .cpl-ph__img { width: 62%; height: auto; }
+  .cpl-ph__note { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #9EA3AA; font-size: .8125rem; letter-spacing: .04em; text-transform: uppercase; }
+  @media (max-width: 749px) {
+    .cpl-ph { grid-template-columns: 1fr; }
+    .cpl-ph__thumbs { flex-direction: row; order: 2; }
+    .cpl-ph__thumb { width: 22%; }
+  }
+</style>

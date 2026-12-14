@@ -1,0 +1,41 @@
+{% doc %}
+  "Watch video" and "View designs" buttons for the product page.
+{% enddoc %}
+<div class="pdp-links pdp-links--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+  {%- if block.settings.video_label != blank -%}
+    <a class="pdp-links__btn" href="{{ block.settings.video_url | default: '#install-steps' }}"{% if block.settings.video_url != blank %} target="_blank" rel="noopener"{% endif %}>
+      <svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" rx="5" fill="#FF0000"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>
+      <span>{{ block.settings.video_label | escape }}</span>
+    </a>
+  {%- endif -%}
+  {%- if block.settings.designs_label != blank -%}
+    <a class="pdp-links__btn" href="{{ block.settings.designs_url | default: '/collections/all' }}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="4" fill="#F6B21A"/><circle cx="18" cy="12" r="4" fill="#3BB54A" opacity=".9"/><circle cx="12" cy="18" r="4" fill="#0A74E8" opacity=".9"/><circle cx="6" cy="12" r="4" fill="#E5322D" opacity=".9"/></svg>
+      <span>{{ block.settings.designs_label | escape }}</span>
+    </a>
+  {%- endif -%}
+</div>
+<style>
+  .pdp-links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pdp-links--right { justify-content: flex-end; }
+  .pdp-links__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 18px; border: 1px solid #DCE2EA; background: #fff; color: #111214; font-weight: 700; font-size: .9375rem; text-transform: uppercase; letter-spacing: .02em; text-decoration: none; transition: border-color .2s; }
+  .pdp-links__btn:hover { border-color: #111214; }
+  /* Show "SKU:" before the SKU on the product page */
+  .product-details product-sku-component > * { display: inline; }
+  .product-details product-sku-component::before { content: "SKU: "; }
+</style>
+
+{% schema %}
+{
+  "name": "Video & designs buttons",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "video_label", "label": "Video button text", "default": "Watch video" },
+    { "type": "url", "id": "video_url", "label": "Video link", "info": "YouTube or video page. Empty: jumps to the install steps." },
+    { "type": "text", "id": "designs_label", "label": "Designs button text", "default": "View designs" },
+    { "type": "url", "id": "designs_url", "label": "Designs link" },
+    { "type": "select", "id": "alignment", "label": "Alignment", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "right" }
+  ],
+  "presets": [{ "name": "Video & designs buttons" }]
+}
+{% endschema %}

@@ -1,0 +1,380 @@
+{%- comment -%}
+  Blog news layout: 2 columns
+  Left  = Latest News (mosaic of image cards)
+  Right = Popular Content (numbered list)
+{%- endcomment -%}
+
+{%- liquid
+  assign sid = section.id
+  assign per_page = section.settings.posts_per_page
+
+  assign popular_count = 0
+  assign popular_handles = ''
+  for i in (1..3)
+    assign key = 'popular_' | append: i
+    assign picked = section.settings[key]
+    if picked != blank and picked.title != blank
+      assign popular_count = popular_count | plus: 1
+      assign popular_handles = popular_handles | append: picked.handle | append: ','
+    endif
+  endfor
+-%}
+
+<style>
+  #bnl-{{ sid }} {
+    --bnl-bg: {{ section.settings.bg_color }};
+    --bnl-heading: {{ section.settings.heading_color }};
+    --bnl-text: {{ section.settings.text_color }};
+    --bnl-muted: {{ section.settings.muted_color }};
+    --bnl-line: {{ section.settings.line_color }};
+    --bnl-radius: {{ section.settings.radius }}px;
+    background: var(--bnl-bg);
+    padding: {{ section.settings.pad_top }}px 0 {{ section.settings.pad_bottom }}px;
+  }
+  #bnl-{{ sid }} .bnl-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 56px);
+  }
+  #bnl-{{ sid }} .bnl-title {
+    margin: 0 0 28px;
+    color: var(--bnl-heading);
+    font-size: clamp(30px, 3.2vw, 44px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  #bnl-{{ sid }} .bnl-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ---------- Left column: news mosaic ---------- */
+  #bnl-{{ sid }} .bnl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: clamp(200px, 17vw, 240px);
+    gap: 24px;
+  }
+  #bnl-{{ sid }} .bnl-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--bnl-radius);
+    background: #1b2340;
+    box-shadow: 0 12px 28px rgba(11, 31, 110, .22), 0 3px 8px rgba(0, 0, 0, .14);
+    color: #fff;
+    text-decoration: none;
+  }
+  #bnl-{{ sid }} .bnl-card--big  { grid-column: span 2; grid-row: span 2; }
+  #bnl-{{ sid }} .bnl-card--wide { grid-column: span 2; }
+  #bnl-{{ sid }} .bnl-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+  #bnl-{{ sid }} .bnl-card:hover img { transform: scale(1.04); }
+  #bnl-{{ sid }} .bnl-card { transition: transform .35s ease, box-shadow .35s ease; will-change: transform; }
+  #bnl-{{ sid }} .bnl-card:hover,
+  #bnl-{{ sid }} .bnl-card:focus-visible {
+    transform: scale(1.02);
+    z-index: 5;
+    box-shadow: 0 24px 48px rgba(11, 31, 110, .32), 0 6px 14px rgba(0, 0, 0, .18);
+  }
+  @media (hover: none) {
+    #bnl-{{ sid }} .bnl-card:hover { transform: none; }
+  }
+  #bnl-{{ sid }} .bnl-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,0) 62%);
+  }
+  #bnl-{{ sid }} .bnl-card__body {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    padding: 16px;
+  }
+  #bnl-{{ sid }} .bnl-card--big .bnl-card__body { padding: 16px 16px 18px; }
+  #bnl-{{ sid }} .bnl-card__cat {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.3;
+    opacity: .95;
+  }
+  #bnl-{{ sid }} .bnl-card__title {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  #bnl-{{ sid }} .bnl-card--big .bnl-card__title { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.25; }
+  #bnl-{{ sid }} .bnl-card__date { font-size: 14px; font-weight: 700; }
+  #bnl-{{ sid }} .bnl-card__noimg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1b2a6b, #0b1230);
+  }
+
+  /* ---------- Right column: popular ---------- */
+  #bnl-{{ sid }} .bnl-side { padding-top: 0; }
+  #bnl-{{ sid }} .bnl-side__title {
+    margin: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--bnl-line);
+    color: var(--bnl-heading);
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  #bnl-{{ sid }} .bnl-pop { list-style: none; margin: 0; padding: 0; }
+  #bnl-{{ sid }} .bnl-pop li { padding-top: 22px; }
+  #bnl-{{ sid }} .bnl-pop a {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 16px;
+    color: inherit;
+    text-decoration: none;
+  }
+  #bnl-{{ sid }} .bnl-pop__cat {
+    grid-column: 2;
+    margin-bottom: 8px;
+    overflow: hidden;
+    color: var(--bnl-muted);
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  #bnl-{{ sid }} .bnl-pop__num {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px; height: 46px;
+    border: 1px solid var(--bnl-line);
+    border-radius: 50%;
+    color: var(--bnl-heading);
+    font-size: 16px;
+  }
+  #bnl-{{ sid }} .bnl-pop__title {
+    grid-column: 2;
+    grid-row: 2;
+    color: var(--bnl-text);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  #bnl-{{ sid }} .bnl-pop a:hover .bnl-pop__title { text-decoration: underline; }
+
+  #bnl-{{ sid }} .bnl-pages {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin-top: 32px; color: var(--bnl-text);
+  }
+  #bnl-{{ sid }} .bnl-pages a, #bnl-{{ sid }} .bnl-pages span {
+    min-width: 40px; padding: 8px 12px; text-align: center;
+    border: 1px solid var(--bnl-line); border-radius: 6px;
+    color: inherit; text-decoration: none;
+  }
+  #bnl-{{ sid }} .bnl-pages .current { background: var(--bnl-heading); border-color: var(--bnl-heading); color: #fff; }
+  #bnl-{{ sid }} .bnl-empty { color: var(--bnl-text); }
+
+  @media (max-width: 1100px) {
+    #bnl-{{ sid }} .bnl-cols { grid-template-columns: minmax(0, 1fr) 260px; }
+  }
+  @media (max-width: 900px) {
+    #bnl-{{ sid }} .bnl-cols { grid-template-columns: 1fr; gap: 40px; }
+    #bnl-{{ sid }} .bnl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 240px; gap: 16px; }
+    #bnl-{{ sid }} .bnl-card--big { grid-column: span 2; grid-row: span 1; height: auto; }
+    #bnl-{{ sid }} .bnl-card--big { grid-row: span 2; }
+    #bnl-{{ sid }} .bnl-card--wide { grid-column: span 2; }
+  }
+  @media (max-width: 560px) {
+    #bnl-{{ sid }} .bnl-grid { grid-template-columns: 1fr; grid-auto-rows: 260px; }
+    #bnl-{{ sid }} .bnl-card--big, #bnl-{{ sid }} .bnl-card--wide { grid-column: span 1; grid-row: span 1; }
+    #bnl-{{ sid }} .bnl-card--big { grid-row: span 1; }
+  }
+</style>
+
+<section id="bnl-{{ sid }}" class="bnl">
+  <div class="bnl-wrap">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="bnl-title">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+
+    <div class="bnl-cols">
+      {%- comment -%} ===== Column 1: Latest News ===== {%- endcomment -%}
+      <div class="bnl-main">
+        {%- paginate blog.articles by per_page -%}
+          {%- if blog.articles.size == 0 -%}
+            <p class="bnl-empty">No posts yet.</p>
+          {%- else -%}
+            <div class="bnl-grid">
+              {%- for article in blog.articles -%}
+                {%- liquid
+                  assign size_class = ''
+                  if forloop.index == 1
+                    assign size_class = 'bnl-card--big'
+                  elsif forloop.index > 3
+                    assign n = forloop.index | minus: 4 | modulo: 4
+                    if n == 1 or n == 2
+                      assign size_class = 'bnl-card--wide'
+                    endif
+                  endif
+                  assign cat = article.tags.first | default: blog.title
+                -%}
+                <a class="bnl-card {{ size_class }}" href="{{ article.url }}">
+                  {%- if article.image -%}
+                    {%- if forloop.index == 1 -%}
+                      {{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', alt: article.title, sizes: '(min-width: 900px) 50vw, 100vw' }}
+                    {%- else -%}
+                      {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: article.title, sizes: '(min-width: 900px) 33vw, 100vw' }}
+                    {%- endif -%}
+                  {%- else -%}
+                    {%- liquid
+                      assign content_src = ''
+                      assign img_parts = article.content | split: '<img'
+                      if img_parts.size > 1
+                        assign src_parts = img_parts[1] | split: 'src="'
+                        if src_parts.size > 1
+                          assign content_src = src_parts[1] | split: '"' | first
+                        endif
+                      endif
+                    -%}
+                    {%- if content_src != blank -%}
+                      <img src="{{ content_src }}" alt="{{ article.title | escape }}" loading="lazy" width="1200" height="800">
+                    {%- elsif section.settings.fallback_image != blank -%}
+                      {{ section.settings.fallback_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: article.title }}
+                    {%- else -%}
+                      <span class="bnl-card__noimg"></span>
+                    {%- endif -%}
+                  {%- endif -%}
+                  <div class="bnl-card__body">
+                    {%- if section.settings.show_category -%}<span class="bnl-card__cat">{{ cat }}</span>{%- endif -%}
+                    <h2 class="bnl-card__title">{{ article.title | escape }}</h2>
+                    {%- if section.settings.show_date -%}
+                      <span class="bnl-card__date">{{ article.published_at | date: '%-d %B, %Y' }}</span>
+                    {%- endif -%}
+                  </div>
+                </a>
+              {%- endfor -%}
+            </div>
+
+            {%- if paginate.pages > 1 -%}
+              <nav class="bnl-pages" aria-label="Pagination">
+                {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">&larr;</a>{%- endif -%}
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}">{{ part.title }}</a>
+                  {%- elsif part.title == paginate.current_page -%}
+                    <span class="current">{{ part.title }}</span>
+                  {%- else -%}
+                    <span>{{ part.title }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if paginate.next -%}<a href="{{ paginate.next.url }}">&rarr;</a>{%- endif -%}
+              </nav>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+
+      {%- comment -%} ===== Column 2: Popular Content ===== {%- endcomment -%}
+      <aside class="bnl-side">
+        <h2 class="bnl-side__title">{{ section.settings.popular_heading }}</h2>
+        <ol class="bnl-pop">
+          {%- assign shown = 0 -%}
+          {%- if popular_count > 0 -%}
+            {%- for i in (1..3) -%}
+              {%- assign key = 'popular_' | append: i -%}
+              {%- assign a = section.settings[key] -%}
+              {%- if a != blank and a.title != blank -%}
+                {%- assign shown = shown | plus: 1 -%}
+                <li>
+                  <a href="{{ a.url }}">
+                    <span class="bnl-pop__cat">{{ a.tags.first | default: blog.title }}</span>
+                    <span class="bnl-pop__num">{{ shown }}</span>
+                    <span class="bnl-pop__title">{{ a.title | escape }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign tag_name = section.settings.popular_tag | strip -%}
+            {%- assign tagged_found = false -%}
+            {%- if tag_name != blank -%}
+              {%- for a in blog.articles -%}
+                {%- if a.tags contains tag_name and shown < 3 -%}
+                  {%- assign tagged_found = true -%}
+                  {%- assign shown = shown | plus: 1 -%}
+                  <li>
+                    <a href="{{ a.url }}">
+                      <span class="bnl-pop__cat">{{ a.tags.first | default: blog.title }}</span>
+                      <span class="bnl-pop__num">{{ shown }}</span>
+                      <span class="bnl-pop__title">{{ a.title | escape }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- unless tagged_found -%}
+              {%- for a in blog.articles limit: 3 -%}
+                {%- assign shown = shown | plus: 1 -%}
+                <li>
+                  <a href="{{ a.url }}">
+                    <span class="bnl-pop__cat">{{ a.tags.first | default: blog.title }}</span>
+                    <span class="bnl-pop__num">{{ shown }}</span>
+                    <span class="bnl-pop__title">{{ a.title | escape }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            {%- endunless -%}
+          {%- endif -%}
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog news layout",
+  "tag": "div",
+  "class": "section-blog-news-layout",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Latest News" },
+    { "type": "range", "id": "posts_per_page", "label": "Posts per page", "min": 3, "max": 24, "step": 1, "default": 9 },
+    { "type": "checkbox", "id": "show_category", "label": "Show category (first tag)", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "image_picker", "id": "fallback_image", "label": "Default picture", "info": "Used when a post has no featured image and no picture in its content" },
+    { "type": "header", "content": "Popular content" },
+    { "type": "text", "id": "popular_heading", "label": "Heading", "default": "Popular Content" },
+    { "type": "article", "id": "popular_1", "label": "Popular post 1" },
+    { "type": "article", "id": "popular_2", "label": "Popular post 2" },
+    { "type": "article", "id": "popular_3", "label": "Popular post 3" },
+    { "type": "text", "id": "popular_tag", "label": "If no posts picked, use posts with this tag", "default": "popular", "info": "If no post has this tag, the newest posts are shown." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "default": "#0b1f6e" },
+    { "type": "color", "id": "text_color", "label": "Popular titles", "default": "#111111" },
+    { "type": "color", "id": "muted_color", "label": "Popular category", "default": "#4a5170" },
+    { "type": "color", "id": "line_color", "label": "Lines and circles", "default": "#d9dbe3" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "radius", "label": "Card corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 6 },
+    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [
+    { "name": "Blog news layout" }
+  ]
+}
+{% endschema %}

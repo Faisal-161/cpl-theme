@@ -1,0 +1,60 @@
+{% doc %}
+  Banner for collection pages filtered by a vehicle fitment tag (tags starting
+  with "fit-"). Shows which vehicle the results are for, with links to change
+  the vehicle or see all products. Renders nothing when no fit- tag is active.
+
+  @example
+  {% content_for 'block', type: 'vehicle-results-banner', id: 'vehicle-banner' %}
+{% enddoc %}
+
+{%- liquid
+  assign fit_tag = blank
+  for t in current_tags
+    assign prefix = t | slice: 0, 4
+    if prefix == 'fit-'
+      assign fit_tag = t
+      break
+    endif
+  endfor
+-%}
+
+{%- if fit_tag != blank -%}
+  {%- assign fallback_label = fit_tag | remove_first: 'fit-' | replace: '-', ' ' | capitalize -%}
+  <div class="vrb" {{ block.shopify_attributes }}>
+    <p class="vrb__text">
+      {{ block.settings.prefix | escape }} <strong data-vrb-label>{{ fallback_label }}</strong>
+    </p>
+    <div class="vrb__links">
+      <a href="{{ routes.root_url }}">{{ block.settings.change_label | escape }}</a>
+      <a href="{{ collection.url | default: routes.all_products_collection_url }}">{{ block.settings.all_label | escape }}</a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      try {
+        var v = localStorage.getItem('pb_vehicle');
+        var el = document.querySelector('[data-vrb-label]');
+        if (v && el) el.textContent = v;
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .vrb { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; width: 100%; padding: 14px 18px; border-radius: 12px; background: #EAF3FF; color: #111214; }
+    .vrb__text { margin: 0; }
+    .vrb__links { display: flex; gap: 18px; font-size: 0.9375rem; }
+    .vrb__links a { color: #111214; text-decoration: underline; }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Vehicle results banner",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "prefix", "label": "Text before vehicle", "default": "Showing lights that fit your" },
+    { "type": "text", "id": "change_label", "label": "Change vehicle link", "default": "Change vehicle" },
+    { "type": "text", "id": "all_label", "label": "Show all link", "default": "Show all products" }
+  ],
+  "presets": [{ "name": "Vehicle results banner" }]
+}
+{% endschema %}

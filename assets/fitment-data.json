@@ -1,0 +1,21 @@
+{
+  "levels": ["Brand", "Model", "Generation/Series"],
+  "vehicles": [
+    { "brand": "BMW", "model": "3 Series", "generation": "G20", "years": [2019, 2026] },
+    { "brand": "BMW", "model": "3 Series", "generation": "F30", "years": [2012, 2018] },
+    { "brand": "Chevrolet", "model": "Silverado 1500", "generation": "4th Gen", "years": [2019, 2026] },
+    { "brand": "Chevrolet", "model": "Tahoe", "generation": "5th Gen", "years": [2021, 2026] },
+    { "brand": "Ford", "model": "F-150", "generation": "14th Gen", "years": [2021, 2026] },
+    { "brand": "Ford", "model": "F-150", "generation": "13th Gen", "years": [2015, 2020] },
+    { "brand": "Ford", "model": "Mustang", "generation": "S650", "years": [2024, 2026] },
+    { "brand": "Ford", "model": "Mustang", "generation": "S550", "years": [2015, 2023] },
+    { "brand": "Jeep", "model": "Wrangler", "generation": "JL", "years": [2018, 2026] },
+    { "brand": "Jeep", "model": "Grand Cherokee", "generation": "WL", "years": [2022, 2026] },
+    { "brand": "Tesla", "model": "Model 3", "generation": "Highland", "years": [2024, 2026] },
+    { "brand": "Tesla", "model": "Model 3", "generation": "Original", "years": [2017, 2023] },
+    { "brand": "Tesla", "model": "Model Y", "generation": "1st Gen", "years": [2020, 2026] },
+    { "brand": "Toyota", "model": "Tacoma", "generation": "4th Gen", "years": [2024, 2026] },
+    { "brand": "Toyota", "model": "Tacoma", "generation": "3rd Gen", "years": [2016, 2023] },
+    { "brand": "Toyota", "model": "Camry", "generation": "XV70", "years": [2018, 2024] }
+  ]
+}

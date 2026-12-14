@@ -1,0 +1,54 @@
+<aside class="cplb-side">
+  {%- if blog.all_tags.size > 0 -%}
+    <div>
+      <h2 class="cplb-side__h">{{ s.cat_heading | escape }}</h2>
+      <div class="cplb-side__tags">
+        <a href="{{ blog.url }}"{% if current_tags == blank %} class="is-active"{% endif %}>All</a>
+        {%- for tag in blog.all_tags -%}
+          <a href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} class="is-active"{% endif %}>{{ tag | escape }}</a>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div>
+    <h2 class="cplb-side__h">{{ s.recent_heading | escape }}</h2>
+    {%- for a in blog.articles limit: 5 -%}
+      <a class="cplb-side__item" href="{{ a.url }}">
+        <span class="cplb-side__thumb">
+          {%- if a.image -%}{{ a.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: a.title }}{%- elsif s.fallback_image != blank -%}{{ s.fallback_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: a.title }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}
+        </span>
+        <span>
+          <p class="cplb-side__t">{{ a.title | escape }}</p>
+          <p class="cplb-side__meta">{{ a.published_at | date: format: 'date' }}</p>
+        </span>
+      </a>
+    {%- endfor -%}
+  </div>
+
+  {%- if s.show_search -%}
+    <form class="cplb-side__search" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="article">
+      <input type="search" name="q" placeholder="Search the blog" aria-label="Search the blog">
+      <button type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </form>
+  {%- endif -%}
+
+  {%- if s.popular_collection != blank and s.popular_count > 0 -%}
+    <div>
+      <h2 class="cplb-side__h">{{ s.popular_heading | escape }}</h2>
+      {%- for p in s.popular_collection.products limit: s.popular_count -%}
+        <a class="cplb-side__item" href="{{ p.url }}">
+          <span class="cplb-side__thumb">
+            {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
+          </span>
+          <span>
+            <p class="cplb-side__t">{{ p.title | escape }}</p>
+            <p class="cplb-side__price">{{ p.price | money }}</p>
+          </span>
+        </a>
+      {%- endfor -%}
+      {%- if s.popular_button != blank -%}<a class="cplb-side__btn" href="{{ s.popular_collection.url }}">{{ s.popular_button | escape }}</a>{%- endif -%}
+    </div>
+  {%- endif -%}
+</aside>

@@ -1,0 +1,262 @@
+{% doc %}
+  Cascading vehicle search: Brand -> Model -> Generation/Series -> Year.
+  Each dropdown unlocks after the one before it. Vehicle data comes from
+  assets/fitment-data.json. Search goes to the all-products collection
+  filtered by the product tag "fit-<brand>-<model>-<generation>" (handleized),
+  so products must carry those tags. The chosen vehicle is remembered in the
+  browser and pre-fills the product page "Your vehicle" field.
+
+  @example
+  {% content_for 'block', type: 'vehicle-finder', id: 'vehicle-finder' %}
+{% enddoc %}
+
+{%- liquid
+  assign form_id = 'VehicleFinder-' | append: block.id
+  assign data_file = block.settings.data_file | default: 'fitment-data.json'
+-%}
+
+<div class="vf" {{ block.shopify_attributes }}>
+  {%- if block.settings.heading != blank -%}
+    <p class="vf__title">{{ block.settings.heading | escape }}</p>
+  {%- endif -%}
+  <form
+    class="vf__form"
+    id="{{ form_id }}"
+    data-src="{{ data_file | asset_url }}"
+    data-base="{{ routes.all_products_collection_url }}"
+    data-fallback="{{ block.settings.fallback_link | default: routes.all_products_collection_url }}"
+    novalidate
+  >
+    <label class="vf__field">
+      <span class="vf__label">Brand</span>
+      <select name="brand" aria-label="Brand"><option value="">Select brand</option></select>
+    </label>
+    <label class="vf__field">
+      <span class="vf__label">Model</span>
+      <select name="model" aria-label="Model" disabled><option value="">Select model</option></select>
+    </label>
+    <label class="vf__field">
+      <span class="vf__label">Generation / Series</span>
+      <select name="generation" aria-label="Generation or series" disabled><option value="">Select generation</option></select>
+    </label>
+    <label class="vf__field">
+      <span class="vf__label">Year</span>
+      <select name="year" aria-label="Year" disabled><option value="">Select year</option></select>
+    </label>
+    <div class="vf__actions">
+      <button type="submit" class="button vf__submit" disabled>{{ block.settings.button_label | escape }}</button>
+      <button type="button" class="button button-secondary vf__reset">Reset</button>
+    </div>
+  </form>
+  <p class="vf__note" data-vf-note>
+    {{- block.settings.note | escape -}}
+    {%- if block.settings.fallback_label != blank %}
+      <a href="{{ block.settings.fallback_link | default: routes.all_products_collection_url }}">{{ block.settings.fallback_label | escape }}</a>
+    {%- endif -%}
+  </p>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('{{ form_id }}');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+
+    var sel = {
+      brand: form.elements.brand,
+      model: form.elements.model,
+      generation: form.elements.generation,
+      year: form.elements.year
+    };
+    var submit = form.querySelector('.vf__submit');
+    var reset = form.querySelector('.vf__reset');
+    var vehicles = [];
+
+    function slug(s) {
+      return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+    function unique(list) {
+      return list.filter(function (v, i) { return list.indexOf(v) === i; });
+    }
+    function fill(select, placeholder, values) {
+      select.innerHTML = '';
+      var first = document.createElement('option');
+      first.value = '';
+      first.textContent = placeholder;
+      select.appendChild(first);
+      values.forEach(function (v) {
+        var o = document.createElement('option');
+        o.value = v;
+        o.textContent = v;
+        select.appendChild(o);
+      });
+      select.disabled = values.length === 0;
+    }
+    function clearFrom(level) {
+      var order = ['model', 'generation', 'year'];
+      var start = order.indexOf(level);
+      for (var i = start; i < order.length; i++) {
+        var s = sel[order[i]];
+        fill(s, s.options[0] ? s.options[0].textContent : '', []);
+      }
+    }
+    function matching() {
+      return vehicles.filter(function (v) {
+        return (!sel.brand.value || v.brand === sel.brand.value) &&
+          (!sel.model.value || v.model === sel.model.value) &&
+          (!sel.generation.value || v.generation === sel.generation.value);
+      });
+    }
+    function update() {
+      submit.disabled = !sel.brand.value;
+    }
+
+    sel.brand.addEventListener('change', function () {
+      clearFrom('model');
+      if (sel.brand.value) {
+        fill(sel.model, 'Select model', unique(matching().map(function (v) { return v.model; })).sort());
+      }
+      update();
+    });
+    sel.model.addEventListener('change', function () {
+      clearFrom('generation');
+      if (sel.model.value) {
+        fill(sel.generation, 'Select generation', unique(matching().map(function (v) { return v.generation; })));
+      }
+      update();
+    });
+    sel.generation.addEventListener('change', function () {
+      clearFrom('year');
+      if (sel.generation.value) {
+        var years = [];
+        matching().forEach(function (v) {
+          for (var y = v.years[1]; y >= v.years[0]; y--) years.push(String(y));
+        });
+        fill(sel.year, 'Select year', unique(years));
+      }
+      update();
+    });
+
+    reset.addEventListener('click', function () {
+      sel.brand.value = '';
+      clearFrom('model');
+      update();
+      try { localStorage.removeItem('pb_vehicle'); localStorage.removeItem('pb_vehicle_sel'); } catch (e) {}
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!sel.brand.value) return;
+      var parts = [sel.brand.value, sel.model.value, sel.generation.value].filter(Boolean);
+      var label = [sel.year.value, sel.brand.value, sel.model.value].filter(Boolean).join(' ');
+      if (sel.generation.value) label += ' (' + sel.generation.value + ')';
+      try {
+        localStorage.setItem('pb_vehicle', label);
+        localStorage.setItem('pb_vehicle_sel', JSON.stringify({
+          brand: sel.brand.value, model: sel.model.value, generation: sel.generation.value, year: sel.year.value
+        }));
+      } catch (e) {}
+      window.location.href = form.dataset.base + '/' + slug('fit ' + parts.join(' '));
+    });
+
+    function restore() {
+      var saved;
+      try { saved = JSON.parse(localStorage.getItem('pb_vehicle_sel') || 'null'); } catch (e) {}
+      if (!saved || !saved.brand) return;
+      var steps = ['brand', 'model', 'generation', 'year'];
+      for (var i = 0; i < steps.length; i++) {
+        var s = sel[steps[i]];
+        var val = saved[steps[i]];
+        if (!val || s.disabled) break;
+        var ok = Array.prototype.some.call(s.options, function (o) { return o.value === val; });
+        if (!ok) break;
+        s.value = val;
+        s.dispatchEvent(new Event('change'));
+      }
+    }
+
+    fetch(form.dataset.src)
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        vehicles = (data && data.vehicles) || [];
+        fill(sel.brand, 'Select brand', unique(vehicles.map(function (v) { return v.brand; })).sort());
+        restore();
+        update();
+      })
+      .catch(function () {
+        sel.brand.disabled = true;
+      });
+  })();
+</script>
+
+<style>
+  .vf {
+    width: 100%;
+    max-width: 1040px;
+    margin-inline: auto;
+    background: #fff;
+    color: #111214;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.35);
+  }
+  .vf.vf.vf, .vf.vf.vf * { text-align: left; }
+  .vf__title { font-weight: 700; margin: 0 0 14px; font-size: 1.0625rem; }
+  .vf__form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    gap: 10px;
+    align-items: end;
+  }
+  .vf__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .vf__label { font-size: 0.8125rem; font-weight: 600; color: #3a3f45; }
+  .vf select {
+    width: 100%;
+    height: 50px;
+    padding: 0 36px 0 14px;
+    border: 1px solid #c9ccd1;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #111214;
+    font: inherit;
+    font-size: 1rem;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #111214 50%), linear-gradient(135deg, #111214 50%, transparent 50%);
+    background-position: calc(100% - 20px) 22px, calc(100% - 15px) 22px;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .vf select:disabled { background-color: #eceef0; color: #8a9097; border-color: #e0e2e5; cursor: not-allowed; }
+  .vf select:focus-visible { outline: 2px solid #111214; outline-offset: 1px; }
+  .vf__actions { display: flex; gap: 8px; }
+  .vf__submit, .vf__reset { height: 50px; white-space: nowrap; }
+  .vf__submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .vf__reset.button-secondary { color: #111214; border-color: #c9ccd1; background: #fff; }
+  .vf__note { margin: 12px 0 0; font-size: 0.8125rem; color: #5b6169; }
+  .vf__note a { color: #111214; text-decoration: underline; }
+  @media (max-width: 989px) {
+    .vf__form { grid-template-columns: 1fr 1fr; }
+    .vf__actions { grid-column: 1 / -1; }
+    .vf__submit { flex: 1; }
+  }
+  @media (max-width: 599px) {
+    .vf { padding: 18px; }
+    .vf__form { grid-template-columns: 1fr; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Vehicle finder",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Search by vehicle make, model & year" },
+    { "type": "text", "id": "button_label", "label": "Search button label", "default": "Search" },
+    { "type": "text", "id": "data_file", "label": "Vehicle data file (in theme assets)", "default": "fitment-data.json" },
+    { "type": "text", "id": "note", "label": "Note", "default": "Can't find your vehicle?" },
+    { "type": "text", "id": "fallback_label", "label": "Note link label", "default": "Shop universal custom lights" },
+    { "type": "url", "id": "fallback_link", "label": "Note link" }
+  ],
+  "presets": [{ "name": "Vehicle finder" }]
+}
+{% endschema %}

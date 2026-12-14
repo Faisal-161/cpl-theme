@@ -1,0 +1,85 @@
+{% comment %}
+  Section contract.
+  Full-width homepage hero. Shows an optional background photo (a lit puddle
+  light at night works best) with a darkening layer, or a soft solid color when
+  no photo is set. Content comes from nested theme blocks.
+  @example
+  <!-- Add "Hero" to the homepage, pick a photo, then add Text and Button blocks -->
+{% endcomment %}
+
+{%- liquid
+  assign has_image = false
+  if section.settings.image != blank
+    assign has_image = true
+  endif
+-%}
+
+<div
+  class="pb-hero pb-hero--{{ section.settings.height }} pb-hero--align-{{ section.settings.alignment }}{% if has_image %} pb-hero--image{% endif %}"
+  style="--pb-hero-bg: {{ section.settings.background_color }}; --pb-hero-glow: {{ section.settings.glow_color | default: 'rgba(0,0,0,0)' }}; color: {{ section.settings.text_color }}; --pb-hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+>
+  {%- if has_image -%}
+    <div class="pb-hero__media" aria-hidden="true">
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '800, 1200, 1600, 2000, 2400' }}
+    </div>
+  {%- endif -%}
+  <div class="pb-hero__content">
+    {% content_for 'blocks' %}
+  </div>
+</div>
+
+<style>
+  .pb-hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    background:
+      radial-gradient(55% 60% at 50% 105%, color-mix(in srgb, var(--pb-hero-glow) 45%, transparent), transparent 70%),
+      radial-gradient(35% 45% at 50% 100%, color-mix(in srgb, var(--pb-hero-glow) 35%, transparent), transparent 70%),
+      var(--pb-hero-bg);
+    padding: clamp(72px, 9vw, 128px) var(--page-margin, 24px);
+    overflow: hidden;
+  }
+  .pb-hero--tall { min-height: min(86svh, 900px); }
+  .pb-hero--medium { min-height: min(64svh, 680px); }
+  .pb-hero--align-center { align-items: center; justify-content: center; }
+  .pb-hero__media { position: absolute; inset: 0; z-index: -1; }
+  .pb-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+  .pb-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgb(10 11 13 / var(--pb-hero-overlay)) 0%, rgb(10 11 13 / 0) 70%);
+  }
+  .pb-hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 980px;
+    width: 100%;
+  }
+  .pb-hero--align-center .pb-hero__content { align-items: center; text-align: center; margin-inline: auto; }
+  .pb-hero--align-center .pb-hero__content > * { margin-inline: auto; text-align: center; justify-content: center; }
+  .pb-hero--image .pb-hero__content { color: #fff; }
+  .pb-hero__content h1 { text-wrap: balance; }
+</style>
+
+{% schema %}
+{
+  "name": "Hero",
+  "class": "section-wrapper",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background photo", "info": "A lit-up puddle light on pavement at night works best. Landscape, at least 2000px wide." },
+    { "type": "range", "id": "overlay_opacity", "label": "Photo darkening", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 50 },
+    { "type": "color", "id": "background_color", "label": "Background color (no photo)", "default": "#F3F4F5" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#111214" },
+    { "type": "color", "id": "glow_color", "label": "Glow color (no photo)", "default": "#0A74E8" },
+    { "type": "select", "id": "alignment", "label": "Content position", "options": [{ "value": "left", "label": "Bottom left" }, { "value": "center", "label": "Center" }], "default": "center" },
+    { "type": "select", "id": "height", "label": "Height", "options": [{ "value": "medium", "label": "Medium" }, { "value": "tall", "label": "Tall" }], "default": "tall" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{% doc %}
+  Short list of guarantees with check icons, for under the buy buttons.
+{% enddoc %}
+<ul class="trustlist spacing-style" style="{% render 'spacing-style', settings: block.settings %}" {{ block.shopify_attributes }}>
+  {%- for i in (1..4) -%}
+    {%- capture key %}item_{{ i }}{% endcapture -%}
+    {%- assign item = block.settings[key] -%}
+    {%- if item != blank -%}
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0A74E8"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ item }}</span></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+<style>
+  .trustlist { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: 0.875rem; }
+  .trustlist li { display: flex; gap: 8px; align-items: flex-start; }
+  .trustlist svg { flex: none; margin-top: 1px; }
+  @media (max-width: 749px) { .trustlist { grid-template-columns: 1fr; } }
+</style>
+{% schema %}
+{
+  "name": "Trust list",
+  "tag": null,
+  "settings": [
+    { "type": "inline_richtext", "id": "item_1", "label": "Item 1", "default": "Glass lens, won't fade" },
+    { "type": "inline_richtext", "id": "item_2", "label": "Item 2", "default": "Plug-and-play, 5-minute install" },
+    { "type": "inline_richtext", "id": "item_3", "label": "Item 3", "default": "Free design proof on custom orders" },
+    { "type": "inline_richtext", "id": "item_4", "label": "Item 4", "default": "Tracked US shipping" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Trust list" }]
+}
+{% endschema %}

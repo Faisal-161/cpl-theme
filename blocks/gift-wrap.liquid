@@ -1,0 +1,92 @@
+{% doc %}
+  Gift wrap option for the product page. Saves "Gift wrap" and the gift message
+  on the order. If a gift wrap product is picked, it is added to the cart too,
+  so its price is charged.
+{% enddoc %}
+
+{%- liquid
+  assign form_id = 'BuyButtons-ProductForm-' | append: section.id
+  assign gift = block.settings.gift_product
+  assign uid = 'Gift-' | append: block.id
+-%}
+
+<div class="giftwrap spacing-style" style="{% render 'spacing-style', settings: block.settings %}" data-giftwrap data-form="{{ form_id }}" {% if gift and gift.available %}data-variant="{{ gift.selected_or_first_available_variant.id }}"{% endif %} {{ block.shopify_attributes }}>
+  <label class="giftwrap__check" for="{{ uid }}">
+    <input type="checkbox" id="{{ uid }}" name="properties[Gift wrap]" value="Yes" form="{{ form_id }}">
+    <span class="giftwrap__box" aria-hidden="true"></span>
+    <span class="giftwrap__label">
+      {{ block.settings.label | escape }}
+      {%- if gift %} <span class="giftwrap__price">(+{{ gift.price | money }})</span>{% endif -%}
+    </span>
+  </label>
+  <div class="giftwrap__msg" hidden>
+    <label for="{{ uid }}-msg">{{ block.settings.message_label | escape }}</label>
+    <textarea id="{{ uid }}-msg" name="properties[Gift message]" form="{{ form_id }}" maxlength="{{ block.settings.max_chars }}" rows="3" placeholder="{{ block.settings.message_placeholder | escape }}"></textarea>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root || !root.hasAttribute('data-giftwrap')) return;
+    var box = root.querySelector('input[type=checkbox]');
+    var msg = root.querySelector('.giftwrap__msg');
+    var area = msg.querySelector('textarea');
+    box.addEventListener('change', function () {
+      msg.hidden = !box.checked;
+      area.disabled = !box.checked;
+    });
+    area.disabled = true;
+    var variant = root.dataset.variant;
+    var form = document.getElementById(root.dataset.form);
+    if (!variant || !form) return;
+    var sending = false;
+    form.addEventListener('submit', function (e) {
+      if (!box.checked || form.dataset.giftAdded === '1') return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (sending) return;
+      sending = true;
+      fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(variant), quantity: 1 }] })
+      }).finally(function () {
+        sending = false;
+        form.dataset.giftAdded = '1';
+        if (form.requestSubmit) form.requestSubmit(); else form.submit();
+        setTimeout(function () { form.dataset.giftAdded = ''; }, 1500);
+      });
+    }, true);
+  })();
+</script>
+<style>
+  .giftwrap [hidden] { display: none !important; }
+  .giftwrap { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .giftwrap__check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+  .giftwrap__check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .giftwrap__box { width: 20px; height: 20px; border: 1.5px solid #111214; border-radius: 5px; flex: none; display: grid; place-items: center; }
+  .giftwrap__check input:checked + .giftwrap__box { background: #0A74E8; border-color: #0A74E8; }
+  .giftwrap__check input:checked + .giftwrap__box::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px,-1px); }
+  .giftwrap__check input:focus-visible + .giftwrap__box { outline: 2px solid #0A74E8; outline-offset: 2px; }
+  .giftwrap__price { font-weight: 400; opacity: 0.7; }
+  .giftwrap__msg { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; }
+  .giftwrap__msg textarea { width: 100%; padding: 10px 12px; border: 1px solid #D3D5D8; border-radius: 12px; font: inherit; resize: vertical; }
+</style>
+
+{% schema %}
+{
+  "name": "Gift wrap",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Checkbox text", "default": "Add gift wrapping" },
+    { "type": "product", "id": "gift_product", "label": "Gift wrap product", "info": "Pick a product called Gift wrap. Its price is added to the cart when the box is ticked. Leave empty for free gift wrap." },
+    { "type": "text", "id": "message_label", "label": "Message label", "default": "Gift message (optional)" },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Happy birthday! Enjoy the light show." },
+    { "type": "range", "id": "max_chars", "label": "Max characters", "min": 50, "max": 300, "step": 10, "default": 200 },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Gift wrap" }]
+}
+{% endschema %}

@@ -1,0 +1,57 @@
+{% doc %}
+  Grid of car brand tiles. Each tile links to search results for that brand,
+  so shoppers can jump straight to the lights for their make.
+  Brands are listed in the block settings, one per line.
+
+  @example
+  {% content_for 'block', type: 'brand-grid', id: 'brand-grid' %}
+{% enddoc %}
+
+{%- assign brands = block.settings.brands | newline_to_br | split: '<br />' -%}
+
+<div class="brand-grid" {{ block.shopify_attributes }}>
+  {%- for brand in brands -%}
+    {%- assign b = brand | strip -%}
+    {%- if b != blank -%}
+      <a class="brand-grid__tile" href="{{ routes.search_url }}?q={{ b | url_encode }}&type=product">
+        <span class="brand-grid__name">{{ b | escape }}</span>
+        <span class="brand-grid__cta" aria-hidden="true">→</span>
+      </a>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if block.settings.all_link_label != blank -%}
+    <a class="brand-grid__tile brand-grid__tile--all" href="{{ block.settings.all_link | default: routes.all_products_collection_url }}">
+      <span class="brand-grid__name">{{ block.settings.all_link_label | escape }}</span>
+      <span class="brand-grid__cta" aria-hidden="true">→</span>
+    </a>
+  {%- endif -%}
+</div>
+
+<style>
+  .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; width: 100%; }
+  .brand-grid__tile {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 72px; padding: 0 20px;
+    border: 1px solid #E6E7E9; border-radius: 12px; background: #fff;
+    color: #111214; text-decoration: none; font-weight: 600; font-size: 1.0625rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .brand-grid__tile:hover { border-color: #0A74E8; }
+  .brand-grid__tile:focus-visible { outline: 2px solid #111214; outline-offset: 2px; }
+  .brand-grid__tile--all { background: #111214; color: #fff; border-color: #111214; }
+  .brand-grid__cta { color: #0A74E8; }
+  @media (max-width: 749px) { .brand-grid { grid-template-columns: 1fr 1fr; } .brand-grid__tile { min-height: 60px; font-size: 1rem; padding: 0 14px; } }
+</style>
+
+{% schema %}
+{
+  "name": "Brand grid",
+  "tag": null,
+  "settings": [
+    { "type": "textarea", "id": "brands", "label": "Brands (one per line)", "default": "Ford\nChevrolet\nToyota\nHonda\nBMW\nMercedes-Benz\nTesla\nJeep" },
+    { "type": "text", "id": "all_link_label", "label": "Last tile label", "default": "Other / custom" },
+    { "type": "url", "id": "all_link", "label": "Last tile link" }
+  ],
+  "presets": [{ "name": "Brand grid" }]
+}
+{% endschema %}

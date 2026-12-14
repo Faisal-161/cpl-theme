@@ -1,0 +1,1213 @@
+{
+  "sections": {
+    "hero": {
+      "type": "puddle-hero",
+      "blocks": {
+        "hero_heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h1>Light Up Every Door You Open.</h1>",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "h1",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "balance",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "hero_sub": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Custom puddle lights that project your logo, name or design onto the ground. Glass lens, plug-and-play, made for your vehicle.</p>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font": "var(--font-body--family)",
+            "font_size": "1.25rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#c9cdd2",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "hero_buttons": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 4,
+            "padding-block-end": 20,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "vehicle_finder_WxAUwB": {
+              "type": "vehicle-finder",
+              "name": "Vehicle finder",
+              "settings": {
+                "heading": "Search by vehicle make, model & year",
+                "button_label": "Search",
+                "data_file": "fitment-data.json",
+                "note": "Can't find your vehicle?",
+                "fallback_label": "Email US",
+                "fallback_link": ""
+              },
+              "blocks": {}
+            },
+            "btn_custom": {
+              "type": "button",
+              "settings": {
+                "label": "Design your light",
+                "link": "shopify://collections/custom-puddle-lights",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            },
+            "btn_all": {
+              "type": "button",
+              "settings": {
+                "label": "Shop all",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button-custom",
+                "custom_button_background": "rgba(0,0,0,0)",
+                "custom_button_text": "#ffffff",
+                "custom_button_border": "#ffffff",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "vehicle_finder_WxAUwB",
+            "btn_custom",
+            "btn_all"
+          ]
+        }
+      },
+      "block_order": [
+        "hero_heading",
+        "hero_sub",
+        "hero_buttons"
+      ],
+      "settings": {
+        "overlay_opacity": 55,
+        "background_color": "#000000",
+        "text_color": "#ffffff",
+        "glow_color": "#0a74e8",
+        "alignment": "center",
+        "height": "tall"
+      }
+    },
+    "best_sellers": {
+      "type": "product-list",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 6,
+        "columns": 3,
+        "mobile_columns": "2",
+        "columns_gap": 16,
+        "rows_gap": 32,
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 32,
+        "padding-block-start": 64,
+        "padding-block-end": 48
+      },
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "gap": 12,
+            "width": "fill"
+          },
+          "blocks": {
+            "bs_title": {
+              "type": "_product-list-text",
+              "settings": {
+                "text": "<h2>Best sellers</h2>",
+                "type_preset": "h2",
+                "font": "var(--font-heading--family)",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left"
+              }
+            },
+            "bs_button": {
+              "type": "_product-list-button",
+              "settings": {
+                "label": "Shop all",
+                "style_class": "link"
+              }
+            }
+          },
+          "block_order": [
+            "bs_title",
+            "bs_button"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 6,
+            "border": "none",
+            "border_radius": 6
+          },
+          "blocks": {
+            "bs_gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "square",
+                "border_radius": 12
+              }
+            },
+            "bs_ptitle": {
+              "type": "product-title",
+              "settings": {
+                "type_preset": "rte",
+                "font": "var(--font-subheading--family)",
+                "font_size": "1rem",
+                "width": "100%",
+                "padding-block-start": 8
+              }
+            },
+            "bs_price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "type_preset": "h6",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem"
+              }
+            }
+          },
+          "block_order": [
+            "bs_gallery",
+            "bs_ptitle",
+            "bs_price"
+          ]
+        }
+      }
+    },
+    "faq": {
+      "type": "_blocks",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "gap": 48,
+        "padding-block-start": 96,
+        "padding-block-end": 100,
+        "background_color": "#F3F4F5"
+      },
+      "blocks": {
+        "faq_intro": {
+          "type": "group",
+          "settings": {
+            "gap": 16,
+            "width": "custom",
+            "custom_width": 40,
+            "vertical_alignment_flex_direction_column": "flex-start"
+          },
+          "blocks": {
+            "faq_title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Questions, answered</h2>",
+                "type_preset": "h2",
+                "width": "100%",
+                "max_width": "none"
+              }
+            },
+            "faq_text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Not sure it fits your ride? Send us your year, make and model and we'll confirm before you order.</p>",
+                "type_preset": "paragraph",
+                "text_color": "#5B6169"
+              }
+            },
+            "faq_btn": {
+              "type": "button",
+              "settings": {
+                "label": "Contact us",
+                "link": "shopify://pages/contact",
+                "style_class": "button-secondary"
+              }
+            }
+          },
+          "block_order": [
+            "faq_title",
+            "faq_text",
+            "faq_btn"
+          ]
+        },
+        "faq_list": {
+          "type": "accordion",
+          "settings": {
+            "icon": "plus",
+            "dividers": true,
+            "divider_color": "#D3D5D8",
+            "type_preset": "h4"
+          },
+          "blocks": {
+            "q1": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Will these fit my car?",
+                "open_by_default": true
+              },
+              "blocks": {
+                "a1": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our lights are plug-and-play for most cars, trucks and SUVs that already have factory door courtesy lights. Tell us your year, make and model and we'll double-check fitment for you.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a1"
+              ]
+            },
+            "q2": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How do I send my custom logo?"
+              },
+              "blocks": {
+                "a2": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Upload your logo right on the product page when you order. PNG, JPG, SVG or PDF all work. We will turn it into a projection-ready design and email you a free proof to approve.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a2"
+              ]
+            },
+            "q3": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Is installation hard?"
+              },
+              "blocks": {
+                "a3": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>No wiring or drilling. Pry out your existing door light, unplug it, plug in your new light and snap it into place.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a3"
+              ]
+            },
+            "q4": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How long does shipping take?"
+              },
+              "blocks": {
+                "a4": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Ready-made designs ship within a few business days. Custom lights are made after you approve your proof. We ship across the USA with tracking.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a4"
+              ]
+            },
+            "q5": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Will the image fade?"
+              },
+              "blocks": {
+                "a5": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our lenses are HD glass, not plastic film, so the projection stays sharp and bright over time.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a5"
+              ]
+            },
+            "q6": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Is there a warranty?"
+              },
+              "blocks": {
+                "a6": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes. If a light arrives damaged or stops working because of a manufacturing defect, contact us and we'll replace it. See our returns page for the details.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a6"
+              ]
+            },
+            "q7": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How can I pay?"
+              },
+              "blocks": {
+                "a7": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>All major credit and debit cards, plus fast checkout options like Shop Pay, Apple Pay and Google Pay where available.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a7"
+              ]
+            },
+            "q8": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "Can I change my order?"
+              },
+              "blocks": {
+                "a8": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes, until you approve your design proof. Just reply to your proof email or contact us with your order number.</p>",
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "a8"
+              ]
+            }
+          },
+          "block_order": [
+            "q1",
+            "q2",
+            "q3",
+            "q4",
+            "q5",
+            "q6",
+            "q7",
+            "q8"
+          ]
+        }
+      },
+      "block_order": [
+        "faq_intro",
+        "faq_list"
+      ]
+    },
+    "customize": {
+      "type": "_blocks",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "gap": 64,
+        "vertical_alignment": "center",
+        "background_color": "#000000",
+        "padding-block-start": 100,
+        "padding-block-end": 100
+      },
+      "blocks": {
+        "cz_left": {
+          "type": "group",
+          "settings": {
+            "gap": 20,
+            "width": "custom",
+            "custom_width": 50
+          },
+          "blocks": {
+            "cz_h": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Your logo.<br>Your name.<br>Your light.</h2>",
+                "type_preset": "h2",
+                "text_color": "#FFFFFF",
+                "width": "100%",
+                "max_width": "none"
+              }
+            },
+            "cz_p": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Upload any logo, artwork or text on the product page. Our designers turn it into a sharp, projection-ready lens and send you a free proof. Nothing gets made until you love it.</p>",
+                "type_preset": "paragraph",
+                "font_size": "1.125rem",
+                "text_color": "#C9CDD2",
+                "max_width": "narrow"
+              }
+            },
+            "cz_b": {
+              "type": "button",
+              "settings": {
+                "label": "Upload your logo",
+                "link": "shopify://collections/custom-puddle-lights",
+                "style_class": "button"
+              }
+            }
+          },
+          "block_order": [
+            "cz_h",
+            "cz_p",
+            "cz_b"
+          ]
+        },
+        "cz_right": {
+          "type": "group",
+          "settings": {
+            "gap": 0,
+            "width": "custom",
+            "custom_width": 50
+          },
+          "blocks": {
+            "cs1": {
+              "type": "group",
+              "settings": {
+                "gap": 6,
+                "border": "none",
+                "border_width": 1,
+                "border_color": "#2A2D33",
+                "padding-block-start": 24,
+                "padding-block-end": 24,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "cs1h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Send your file</h3>",
+                    "type_preset": "h4",
+                    "text_color": "#FFFFFF"
+                  }
+                },
+                "cs1p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>PNG, JPG, SVG or PDF. A rough sketch works too.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#9EA3AA"
+                  }
+                }
+              },
+              "block_order": [
+                "cs1h",
+                "cs1p"
+              ]
+            },
+            "cs2": {
+              "type": "group",
+              "settings": {
+                "gap": 6,
+                "padding-block-start": 24,
+                "padding-block-end": 24
+              },
+              "blocks": {
+                "cs2h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Approve your proof</h3>",
+                    "type_preset": "h4",
+                    "text_color": "#FFFFFF"
+                  }
+                },
+                "cs2p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We email a digital preview. Ask for changes as often as you like.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#9EA3AA"
+                  }
+                }
+              },
+              "block_order": [
+                "cs2h",
+                "cs2p"
+              ]
+            },
+            "cs3": {
+              "type": "group",
+              "settings": {
+                "gap": 6,
+                "padding-block-start": 24,
+                "padding-block-end": 24
+              },
+              "blocks": {
+                "cs3h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Plug in and light up</h3>",
+                    "type_preset": "h4",
+                    "text_color": "#FFFFFF"
+                  }
+                },
+                "cs3p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Swap out your factory door light in about five minutes. No wiring.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#9EA3AA"
+                  }
+                }
+              },
+              "block_order": [
+                "cs3h",
+                "cs3p"
+              ]
+            }
+          },
+          "block_order": [
+            "cs1",
+            "cs2",
+            "cs3"
+          ]
+        }
+      },
+      "block_order": [
+        "cz_left",
+        "cz_right"
+      ]
+    },
+    "why": {
+      "type": "_blocks",
+      "settings": {
+        "content_direction": "column",
+        "gap": 40,
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "why_h": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Built to outlast the car</h2>",
+            "type_preset": "h2",
+            "width": "100%",
+            "max_width": "none"
+          }
+        },
+        "why_row": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "gap": 32,
+            "vertical_alignment": "flex-start"
+          },
+          "blocks": {
+            "w1": {
+              "type": "group",
+              "settings": {
+                "gap": 10
+              },
+              "blocks": {
+                "w1i": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "eye",
+                    "width": 28
+                  }
+                },
+                "w1h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Glass lens</h3>",
+                    "type_preset": "h4"
+                  }
+                },
+                "w1p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Etched glass, not printed film, so the image stays crisp for years.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "w1i",
+                "w1h",
+                "w1p"
+              ]
+            },
+            "w2": {
+              "type": "group",
+              "settings": {
+                "gap": 10
+              },
+              "blocks": {
+                "w2i": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "snowflake",
+                    "width": 28
+                  }
+                },
+                "w2h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Weather-ready</h3>",
+                    "type_preset": "h4"
+                  }
+                },
+                "w2p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Sealed housing made for rain, snow, heat and car washes.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "w2i",
+                "w2h",
+                "w2p"
+              ]
+            },
+            "w3": {
+              "type": "group",
+              "settings": {
+                "gap": 10
+              },
+              "blocks": {
+                "w3i": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "lightning_bolt",
+                    "width": 28
+                  }
+                },
+                "w3h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Plug-and-play</h3>",
+                    "type_preset": "h4"
+                  }
+                },
+                "w3p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Fits your factory door-light socket. No cutting or wiring.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "w3i",
+                "w3h",
+                "w3p"
+              ]
+            },
+            "w4": {
+              "type": "group",
+              "settings": {
+                "gap": 10
+              },
+              "blocks": {
+                "w4i": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "check_box",
+                    "width": 28
+                  }
+                },
+                "w4h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Made to order</h3>",
+                    "type_preset": "h4"
+                  }
+                },
+                "w4p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Every custom lens is built from your approved proof.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "w4i",
+                "w4h",
+                "w4p"
+              ]
+            },
+            "w5": {
+              "type": "group",
+              "settings": {
+                "gap": 10
+              },
+              "blocks": {
+                "w5i": {
+                  "type": "icon",
+                  "settings": {
+                    "icon": "chat_bubble",
+                    "width": 28
+                  }
+                },
+                "w5h": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<h3>Fitment help</h3>",
+                    "type_preset": "h4"
+                  }
+                },
+                "w5p": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Tell us your vehicle and we'll confirm it fits before we ship.</p>",
+                    "type_preset": "paragraph",
+                    "text_color": "#5B6169"
+                  }
+                }
+              },
+              "block_order": [
+                "w5i",
+                "w5h",
+                "w5p"
+              ]
+            }
+          },
+          "block_order": [
+            "w1",
+            "w2",
+            "w3",
+            "w4",
+            "w5"
+          ]
+        }
+      },
+      "block_order": [
+        "why_h",
+        "why_row"
+      ]
+    },
+    "services": {
+      "type": "_blocks",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "gap": 24,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      },
+      "blocks": {
+        "sv1": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "gap": 12,
+            "vertical_alignment": "center",
+            "width": "fit-content"
+          },
+          "blocks": {
+            "sv1i": {
+              "type": "icon",
+              "settings": {
+                "icon": "truck",
+                "width": 24
+              }
+            },
+            "sv1t": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Tracked US shipping</p>",
+                "type_preset": "paragraph"
+              }
+            }
+          },
+          "block_order": [
+            "sv1i",
+            "sv1t"
+          ]
+        },
+        "sv2": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "gap": 12,
+            "vertical_alignment": "center",
+            "width": "fit-content"
+          },
+          "blocks": {
+            "sv2i": {
+              "type": "icon",
+              "settings": {
+                "icon": "lock",
+                "width": 24
+              }
+            },
+            "sv2t": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Secure checkout</p>",
+                "type_preset": "paragraph"
+              }
+            }
+          },
+          "block_order": [
+            "sv2i",
+            "sv2t"
+          ]
+        },
+        "sv3": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "gap": 12,
+            "vertical_alignment": "center",
+            "width": "fit-content"
+          },
+          "blocks": {
+            "sv3i": {
+              "type": "icon",
+              "settings": {
+                "icon": "return",
+                "width": 24
+              }
+            },
+            "sv3t": {
+              "type": "text",
+              "settings": {
+                "text": "<p>30-day returns on ready-made lights</p>",
+                "type_preset": "paragraph"
+              }
+            }
+          },
+          "block_order": [
+            "sv3i",
+            "sv3t"
+          ]
+        },
+        "sv4": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "gap": 12,
+            "vertical_alignment": "center",
+            "width": "fit-content"
+          },
+          "blocks": {
+            "sv4i": {
+              "type": "icon",
+              "settings": {
+                "icon": "chat_bubble",
+                "width": 24
+              }
+            },
+            "sv4t": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Real people on email support</p>",
+                "type_preset": "paragraph"
+              }
+            }
+          },
+          "block_order": [
+            "sv4i",
+            "sv4t"
+          ]
+        }
+      },
+      "block_order": [
+        "sv1",
+        "sv2",
+        "sv3",
+        "sv4"
+      ]
+    },
+    "ticker": {
+      "type": "marquee",
+      "settings": {
+        "movement_direction": "reverse",
+        "background_color": "#0E1116",
+        "padding-block-start": 14,
+        "padding-block-end": 14,
+        "gap_between_elements": 40
+      },
+      "blocks": {
+        "m1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Free design proof on every custom order</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "d1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&#10022;</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#4DA3FF"
+          }
+        },
+        "m2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Glass lens, won&#39;t fade</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "d2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&#10022;</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#4DA3FF"
+          }
+        },
+        "m3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>5-minute plug-and-play install</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "d3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&#10022;</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#4DA3FF"
+          }
+        },
+        "m4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Fits 60+ car brands</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "d4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&#10022;</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#4DA3FF"
+          }
+        },
+        "m5": {
+          "type": "text",
+          "settings": {
+            "text": "<p>30-day returns on ready-made lights</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "loose",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "d5": {
+          "type": "text",
+          "settings": {
+            "text": "<p>&#10022;</p>",
+            "type_preset": "custom",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "case": "none",
+            "wrap": "nowrap",
+            "width": "fit-content",
+            "text_color": "#4DA3FF"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "d1",
+        "m2",
+        "d2",
+        "m3",
+        "d3",
+        "m4",
+        "d4",
+        "m5",
+        "d5"
+      ]
+    }
+  },
+  "order": [
+    "ticker",
+    "hero",
+    "best_sellers",
+    "customize",
+    "why",
+    "faq",
+    "services"
+  ]
+}

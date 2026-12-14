@@ -1,0 +1,94 @@
+{% doc %}
+  "Is this the right car?" check for the product page. Reads the vehicle from
+  the product title and lets the buyer confirm it, or sends them to the
+  vehicle search.
+{% enddoc %}
+
+{%- liquid
+  assign p = closest.product
+  assign vehicle = ''
+  if p.tags contains 'universal'
+    assign vehicle = block.settings.universal_text
+  elsif p
+    assign vehicle = p.title | split: ' –' | first | split: ' - ' | first
+    assign vehicle = vehicle | remove: ' Custom Dual Lens Puddle Lights' | remove: ' Custom Single Lens Puddle Lights' | remove: ' Custom Door & Side Mirror Puddle Lights' | remove: ' Custom Side Mirror Puddle Lights' | remove: ' Custom Puddle Lights' | remove: ' Dual Lens Puddle Lights' | remove: ' Stick-On Puddle Lights' | remove: ' Side Mirror Puddle Lights' | remove: ' Floating Logo Center Hub Caps' | remove: ' Puddle Lights'
+    if p.title contains '('
+      assign gen = p.title | split: '(' | last | split: ')' | first
+      assign vehicle = vehicle | append: ' (' | append: gen | append: ')'
+    endif
+  endif
+-%}
+
+{%- if vehicle != blank -%}
+<div class="fitcheck fitcheck--{{ block.settings.alignment | default: 'right' }}" data-fitcheck {{ block.shopify_attributes }}>
+  <div class="fitcheck__bubble">
+    <p class="fitcheck__q">{{ block.settings.question | escape }}</p>
+    <p class="fitcheck__vehicle">{{ block.settings.label | escape }} <strong>{{ vehicle | escape }}</strong></p>
+    <div class="fitcheck__btns" data-fitcheck-ask>
+      <button type="button" class="fitcheck__btn" data-fit="yes">{{ block.settings.yes_label | escape }}</button>
+      <button type="button" class="fitcheck__btn" data-fit="no">{{ block.settings.no_label | escape }}</button>
+    </div>
+    <p class="fitcheck__msg fitcheck__msg--yes" hidden>&#10003; {{ block.settings.yes_text | escape }}</p>
+    <p class="fitcheck__msg fitcheck__msg--no" hidden>
+      {{ block.settings.no_text | escape }}
+      <a href="{{ block.settings.no_link | default: '/' }}">{{ block.settings.no_link_label | escape }}</a>
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root || !root.hasAttribute('data-fitcheck')) return;
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-fit]');
+      if (!b) return;
+      root.querySelector('[data-fitcheck-ask]').hidden = true;
+      root.querySelector('.fitcheck__msg--' + b.dataset.fit).hidden = false;
+      root.classList.add('is-' + b.dataset.fit);
+    });
+  })();
+</script>
+<style>
+  .fitcheck [hidden] { display: none !important; }
+  .fitcheck { width: 100%; display: flex; padding: 8px 0 14px; }
+  .fitcheck--right { justify-content: flex-end; padding-inline-end: 24px; }
+  .fitcheck--center { justify-content: center; }
+  .fitcheck__bubble { position: relative; max-width: 330px; background: #2F3337; color: #fff; border-radius: 14px; padding: 16px 22px 18px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .fitcheck__bubble::after { content: ""; position: absolute; right: -10px; bottom: -2px; width: 22px; height: 18px; background: #2F3337; clip-path: polygon(0 0, 100% 100%, 0 70%); }
+  .fitcheck--left .fitcheck__bubble::after { right: auto; left: -10px; clip-path: polygon(100% 0, 0 100%, 100% 70%); }
+  .fitcheck__q { margin: 0; font-size: 1.125rem; line-height: 1.35; font-weight: 500; }
+  .fitcheck__vehicle { margin: 6px 0 0; font-size: .8125rem; color: #C9CDD2; }
+  .fitcheck__vehicle strong { color: #fff; }
+  .fitcheck__btns { display: flex; justify-content: flex-end; gap: 14px; margin-top: 14px; }
+  .fitcheck__btn { min-width: 76px; height: 40px; padding: 0 18px; border-radius: 10px; border: 2px solid #fff; background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+  .fitcheck__btn:hover { background: #fff; color: #2F3337; }
+  .fitcheck__msg { margin: 12px 0 0; font-size: .9375rem; }
+  .fitcheck__msg a { color: #fff; font-weight: 700; text-decoration: underline; }
+  .fitcheck.is-yes .fitcheck__bubble { background: #146C2E; }
+  .fitcheck.is-yes .fitcheck__bubble::after { background: #146C2E; }
+  @media (max-width: 749px) { .fitcheck--right { justify-content: flex-start; padding-inline-end: 12px; } }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Fit check",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Made for" },
+    { "type": "text", "id": "universal_text", "label": "Text for universal products", "default": "Any car, truck, bike or boat" },
+    { "type": "text", "id": "question", "label": "Question", "default": "Is this your car?" },
+    { "type": "text", "id": "yes_label", "label": "Yes button", "default": "Yes" },
+    { "type": "text", "id": "no_label", "label": "No button", "default": "No" },
+    { "type": "text", "id": "yes_text", "label": "Message after Yes", "default": "Great, this light is built to fit your car. Plug-and-play, no wiring." },
+    { "type": "text", "id": "no_text", "label": "Message after No", "default": "No problem." },
+    { "type": "text", "id": "no_link_label", "label": "Link text after No", "default": "Search lights for your car" },
+    { "type": "url", "id": "no_link", "label": "Link after No" },
+    { "type": "select", "id": "alignment", "label": "Bubble position", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "right" },
+    { "type": "header", "content": "Padding" },
+    { "type": "range", "id": "padding-block-start", "label": "Top", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding-block-end", "label": "Bottom", "min": 0, "max": 100, "step": 1, "unit": "px", "default": 0 }
+  ],
+  "presets": [{ "name": "Fit check" }]
+}
+{% endschema %}
